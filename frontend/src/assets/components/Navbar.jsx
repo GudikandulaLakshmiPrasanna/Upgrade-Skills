@@ -7,7 +7,7 @@ const Navbar = () => {
     localStorage.getItem("theme") ? localStorage.getItem("theme") : "light"
   );
 
-  // 🎯 1. లోకల్ స్టోరేజ్ నుండి లాగిన్ అయిన యూజర్ ఉన్నాడో లేదో స్టేట్‌లో పెట్టుకుంటున్నాం
+  // checking the user is login or not
   const [authUser, setAuthUser] = useState(localStorage.getItem("Users"));
 
   useEffect(() => {
@@ -24,7 +24,7 @@ const Navbar = () => {
     }
   };
 
-  // మోడల్ ని ఓపెన్ చేయడానికి సేఫ్ ఫంక్షన్
+  // safe function to open module
   const openLoginModal = () => {
     const modal = document.getElementById("login_modal");
     if (modal) {
@@ -34,11 +34,11 @@ const Navbar = () => {
     }
   };
 
-  // 🎯 2. లాగౌట్ క్లిక్ చేసినప్పుడు లోకల్ స్టోరేజ్ క్లియర్ చేసి పేజీ రీఫ్రెష్ చేసే ఫంక్షన్
+  // 🎯 page refreh hit the logout
   const handleLogout = () => {
-    localStorage.removeItem("Users"); // యూజర్ డేటాని డిలీట్ చేస్తున్నాం
+    localStorage.removeItem("Users"); // 
     alert("👋 Logged out successfully!");
-    window.location.reload(); // పేజీ రీఫ్రెష్ అవ్వగానే మళ్ళీ Login బటన్ వచ్చేస్తుంది
+    window.location.reload(); // again login button
   };
 
   return (
@@ -79,7 +79,7 @@ const Navbar = () => {
           </label>
         </div>
 
-        {/* 🎯 3. కండిషన్: authUser ఉంటే Logout బటన్ వస్తుంది, లేకపోతే Login బటన్ వస్తుంది */}
+        {/* 🎯 3. condition: authUser there Logout button come, else  Login  button will come */}
         {authUser ? (
           <button 
             onClick={handleLogout} 
@@ -96,7 +96,7 @@ const Navbar = () => {
           </button>
         )}
 
-        {/* లాగిన్ మోడల్ కాంపోనెంట్ */}
+        {/* login button component */}
         <Login />
 
       </div>

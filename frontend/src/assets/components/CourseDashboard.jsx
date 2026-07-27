@@ -3,13 +3,13 @@ import { useParams, useNavigate } from "react-router-dom";
 import ModuleAccordion from "./ModuleAccordion";
 
 export default function CourseDashboard() {
-  const { courseId } = useParams(); // URL నుండి కోర్స్ ID తీసుకుంటుంది
+  const { courseId } = useParams(); // URL course id is taken
   const navigate = useNavigate();
   const [materialData, setMaterialData] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // బ్యాకెండ్ నుండి సబ్జెక్ట్ యొక్క 100 మోడ్యూల్స్ డేటాని లాగుతుంది అన్నా
+    // from backend subject  100 modules data is there 
     fetch(`http://localhost:5001/api/course-material/${courseId}`)
       .then((res) => res.json())
       .then((data) => {
@@ -44,9 +44,9 @@ export default function CourseDashboard() {
         <h1 className="text-3xl font-bold text-pink-500 mb-1">
           {materialData ? materialData.courseName : "Course Study Portal"}
         </h1>
-        <p className="text-gray-400 text-sm mb-6">అన్ని మోడ్యూల్స్ మరియు స్టడీ నోట్స్ కింద ఉన్నాయి అన్నా. క్లిక్ చేసి డౌన్‌లోడ్ చేసుకోండి.</p>
+        <p className="text-gray-400 text-sm mb-6"> all  modules can be dowmload here </p>
 
-        {/* 📋 100 మోడ్యూల్స్ లూప్ ఇక్కడ తిరుగుతుంది అన్నా */}
+        {/* 📋 100 modules loop here */}
         <div className="mt-4">
           {materialData && materialData.modules && materialData.modules.length > 0 ? (
             materialData.modules.map((mod, index) => (
@@ -54,7 +54,7 @@ export default function CourseDashboard() {
             ))
           ) : (
             <div className="bg-gray-950 p-6 text-center border border-gray-800 rounded-2xl text-gray-400">
-              ❌ ఈ కోర్సుకు ఇంకా మెటీరియల్స్ లింక్ చేయలేదు అన్నా!
+              here course and materials linked not 
             </div>
           )}
         </div>

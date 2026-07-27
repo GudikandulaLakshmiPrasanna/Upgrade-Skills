@@ -20,42 +20,42 @@ export default function Signup() {
     };
 
     try {
-      // 1. బ్యాకెండ్ API కి సైన్అప్ డేటా పంపుతున్నాం
+      // 1.backend  API signup is sended
       const response = await axios.post("http://localhost:5001/user/signup", userInfo);
       
       // 2. 🎯 Strict Database Check:
-      // బ్యాకెండ్ డేటాబేస్ (MongoDB) లో సక్సెస్‌ఫుల్‌గా సేవ్ అయ్యి response వస్తేనే లోపలికి వెళ్తుంది
+      //  backend data base (MongoDB) successfull seve  response then entered inside
       if (response.data && response.status === 201) {
         
-        // బ్రౌజర్ localStorage లో యూజర్ డేటా సేవ్ చేస్తున్నాం
+        // browzer localStorage the user data is stored
         localStorage.setItem(
           "Users",
           JSON.stringify({ fullname: data.name, email: data.email })
         );
 
-        // 🇬🇧 నువ్వు అడిగినట్లు అలర్ట్ మెసేజ్ పూర్తిగా ఇంగ్లీష్ లోకి మార్చాం అన్నయ్యా
+        //  alert message 
         alert("🎉 Account Created & Login Successful!");
         
-        // హోమ్ పేజీకి రీడైరెక్ట్ చేస్తున్నాం
+        // home page redirect
         navigate("/");
         window.location.reload();
       } else {
-        // ఒకవేళ రెస్పాన్స్ సరిగ్గా రాకపోతే అకౌంట్ క్రియేట్ చేయమని చెప్తుంది
+        // respoince is not clear  account creation
         alert("⚠️ User data not saved properly in Database. Please Create an account!");
       }
 
     } catch (error) {
-      // 3. 🎯 నువ్వు అడిగిన మోస్ట్ ఇంపార్టెంట్ పాప్-అప్ లాజిక్:
-      // ఒకవేళ ఈమెయిల్ ఆల్రెడీ ఉంటే లేదా డేటాబేస్ లో ప్రాబ్లం వస్తే వచ్చే ఎర్రర్స్
+      
+      // database problem or email existence
       if (error.response) {
         if (error.response.status === 400) {
-          // ఈమెయిల్ ఆల్రెడీ ఉంటే ఇంగ్లీష్ లో మెసేజ్ చూపిస్తుంది
+          // email existed means
           alert("⚠️ Email is already registered! Please Log In or use another email.");
         } else {
           alert(`⚠️ Error: ${error.response.data.message || "Something went wrong"}`);
         }
       } else {
-        // ఒకవేళ అసలు బ్యాకెండ్ సర్వరే రన్ అవ్వకపోతే (ERR_CONNECTION_REFUSED వస్తే)
+        // Not runningg backend server (ERR_CONNECTION_REFUSED వస్తే)
         alert("⚠️ Server is offline! Please Create an account after starting the server.");
       }
     }

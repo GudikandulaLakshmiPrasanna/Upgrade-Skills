@@ -23,24 +23,23 @@ export default function Login() {
         alert("🎉 Login Successful!");
         localStorage.setItem("Users", JSON.stringify(response.data.user));
         
-        // సక్సెస్ అయ్యాక మోడల్‌ను క్లోజ్ చేస్తుంది
+        // sucess modules closed
         document.getElementById("login_modal").close();
         window.location.reload(); 
       }
     } catch (error) {
-      /* 🎯 🌟 ఇక్కడ ఉన్న పాత ఇఫ్-ఎల్స్ కండిషన్స్ అన్నింటినీ తీసేసి, 
-         కేవలం "Login Failed" అని మాత్రమే ఇంగ్లీష్ లో వచ్చేలా మార్చాను అన్నా! */
+      /* login failed*/
       alert("Login Failed");
     }
   };
 
   return (
     <div>
-      {/* id="login_modal" ఇక్కడే ఉంది, ఇది బటన్ నొక్కితేనే ఓపెన్ అవుతుంది */}
+      {/* id="login_modal" button click means opened */}
       <dialog id="login_modal" className="modal flex items-center justify-center fixed inset-0 z-50 bg-black/60">
         <div className="modal-box max-w-md w-full bg-white p-8 rounded-2xl relative shadow-2xl border border-gray-100 text-black">
           
-          {/* ✕ క్లోజ్ బటన్ */}
+          {/* ✕ close button */}
           <form method="dialog">
             <button className="absolute right-4 top-4 w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 text-gray-500 hover:bg-gray-200 hover:text-gray-800 transition-all cursor-pointer">
               ✕

@@ -3,7 +3,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import SlickSlider from "react-slick";
 import { useNavigate } from "react-router-dom";
-import UPIGateway from "./UPIGateway"; // 👈 కొత్త సెపరేట్ ఫైల్‌ని ఇంపోర్ట్ చేసాం అన్నా
+import UPIGateway from "./UPIGateway"; // new filee is imported
 
 const Slider = SlickSlider.default || SlickSlider;
 
@@ -26,14 +26,14 @@ export default function Course({ isSlider = true }) {
       .catch((err) => console.error("Error fetching courses:", err));
   }, [isSlider]);
 
-  // "Buy Now" నొక్కినప్పుడు రన్ అయ్యే ఫ్రెష్ ఫంక్షన్ అన్నా
+  // "Buy Now" fresh function
   const handleBuyNowClick = (course) => {
     const isPaid = Number(course.price) > 0;
     const courseSlug = course.name ? course.name.toLowerCase().trim() : "javascript";
 
     if (isPaid) {
       setSelectedCourse(course);
-      setIsGatewayOpen(true); // 🚀 ఎర్రర్స్ లేకుండా కొత్త పాప్-అప్ గేట్‌వేని ఓపెన్ చేస్తుంది
+      setIsGatewayOpen(true); // without error new gateway is opend
     } else {
       navigate(`/course/${courseSlug}`);
     }
@@ -122,7 +122,7 @@ export default function Course({ isSlider = true }) {
         )}
       </div>
 
-      {/* 🎯 కొత్త సెపరేట్ UPI గేట్‌వే పాప్-అప్ ఇక్కడ లోడ్ అవుతుంది అన్నా */}
+      {/* new seoparete  UPI  gatewy popup is loaded here */}
       <UPIGateway 
         isOpen={isGatewayOpen}
         onClose={() => setIsGatewayOpen(false)}

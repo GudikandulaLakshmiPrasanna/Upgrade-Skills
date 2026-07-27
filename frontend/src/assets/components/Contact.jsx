@@ -38,12 +38,11 @@ const Contact = () => {
   };
 
   return (
-    // 🎯 గమనించు అన్నా: bg-base-200 మరియు text-base-content వాడాను. 
-    // దీనివల్ల నీ వెబ్‌సైట్ లైట్ మోడ్‌లో ఉంటే వైట్/గ్రే గా, డార్క్ మోడ్‌లోకి మారితే ఆటోమేటిక్‌గా బ్లాక్/నైట్ కలర్‌లోకి మారిపోతుంది!
+    
     <div className="min-h-screen flex items-center justify-center bg-base-200 px-4 py-12 transition-colors duration-300">
       <div className="max-w-md w-full bg-base-100 text-base-content rounded-xl shadow-2xl p-8 space-y-6 border border-base-300">
         
-        {/* 🏷️ హెడ్డింగ్ సెక్షన్ */}
+        {/* heading section */}
         <div className="text-center">
           <h2 className="text-3xl font-extrabold">Contact Us ✉️</h2>
           <p className="mt-2 text-sm opacity-80">
@@ -51,7 +50,7 @@ const Contact = () => {
           </p>
         </div>
 
-        {/* 🔔 అలర్ట్ మెసేజ్ */}
+        {/* Alert message */}
         {status.message && (
           <div
             className={`p-4 rounded-lg text-sm text-center font-semibold ${
@@ -62,9 +61,9 @@ const Contact = () => {
           </div>
         )}
 
-        {/* 📝 ఫామ్ సెక్షన్ */}
+        {/* form section */}
         <form onSubmit={handleSubmit} className="space-y-4">
-          {/* పేరు */}
+          {/* name */}
           <div>
             <label className="block text-sm font-medium opacity-90">Full Name</label>
             <input
@@ -78,7 +77,7 @@ const Contact = () => {
             />
           </div>
 
-          {/* ఈమెయిల్ */}
+          {/* email */}
           <div>
             <label className="block text-sm font-medium opacity-90">Email Address</label>
             <input
@@ -92,7 +91,7 @@ const Contact = () => {
             />
           </div>
 
-          {/* మెసేజ్ */}
+          {/* message */}
           <div>
             <label className="block text-sm font-medium opacity-90">Message</label>
             <textarea
@@ -106,7 +105,7 @@ const Contact = () => {
             ></textarea>
           </div>
 
-          {/* 🔘 సన్సింగ్ బటన్ */}
+          {/*  sunning buttion*/}
           <button
             type="submit"
             disabled={loading}

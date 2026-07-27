@@ -8,13 +8,13 @@ const CoursePaid = () => {
   useEffect(() => {
     const fetchCourses = async () => {
       try {
-        // 🎯 నీ కరెక్ట్ బ్యాకెండ్ API ద్వారా డేటా తెచ్చుకుంటున్నాం
+        // your currentt data AP backend the data is taken
         const response = await fetch("http://localhost:5001/api/books");
         const data = await response.json();
         
-        console.log("మొంగోడిబి నుండి వచ్చిన ఒరిజినల్ డేటా అన్నా:", data);
+        console.log("From mongodb original data:", data);
         
-        // 🎯 డేటా మొత్తాన్ని కార్డ్స్ కి పంపుతున్నాం
+        // data full is taken to backend
         setPaidCourses(data); 
         setLoading(false);
       } catch (error) {
@@ -27,14 +27,14 @@ const CoursePaid = () => {
   }, []);
 
   if (loading) {
-    return <div className="text-center mt-28 text-xl font-semibold text-white">కోర్సులు లోడ్ అవుతున్నాయి...</div>;
+    return <div className="text-center mt-28 text-xl font-semibold text-white">The courses are loading...</div>;
   }
 
   return (
     <div className="max-w-screen-2xl container mx-auto md:px-20 px-4 text-white">
       <div className="mt-28 text-center">
         <h1 className="text-2xl font-semibold md:text-4xl text-white">Our Courses 🔥</h1>
-        <p className="mt-4 text-gray-400">లైవ్ మొంగోడిబి డేటాబేస్ నుండి లోడ్ అవుతున్న కోర్సులు.</p>
+        <p className="mt-4 text-gray-400">from live mongodb the  loading courses.</p>
       </div>
 
       <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -43,7 +43,7 @@ const CoursePaid = () => {
             <Card item={item} key={item._id || item.id} />
           ))
         ) : (
-          <div className="text-center col-span-3 text-gray-400">కోర్సులు ఏవీ లేవు అన్నయ్యా!</div>
+          <div className="text-center col-span-3 text-gray-400">no courses</div>
         )}
       </div>
     </div>

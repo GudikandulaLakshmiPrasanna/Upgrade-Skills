@@ -10,23 +10,23 @@ function CourseVideo() {
   const [openModule, setOpenModule] = useState(0); 
 
   useEffect(() => {
-    // 🎯 🌟 అసలైన పవర్ ఫుల్ లాక్ ఇక్కడే పెట్టాను అన్నా!
-    // యూజర్ లాగిన్ అవ్వకుండా డైరెక్ట్ గా ఈ పేజీకి వస్తే... ఇక్కడే ఆపేస్తుంది!
+    
+    // without login it will be stopped here
     const isUserLoggedIn = localStorage.getItem("Users");
     
     if (!isUserLoggedIn) {
-      alert("అన్నా! ఈ కోర్స్ మెటీరియల్ మరియు మోడ్యూల్స్ చూడాలంటే ముందుగా లాగిన్ అవ్వాలి!");
+      alert("To see the course materials you should login!");
       
-      // వెంటనే హోమ్ పేజీకి పంపించేసి...
+      // fast send to home page.
       navigate("/"); 
       
-      // నీ తెల్లటి అందమైన లాగిన్ మోడల్ పాప్-అప్ ని స్క్రీన్ పైకి తెస్తుంది అన్నా!
+      // login popup on screen
       setTimeout(() => {
         const modal = document.getElementById("login_modal");
         if (modal) modal.showModal();
       }, 500);
       
-      return; // కింద ఉన్న డేటాబేస్ ఫెచ్ కోడ్ రన్ అవ్వకుండా ఇక్కడే ఆపేస్తుంది!
+      return; // 
     }
 
     const urlParam = id || courseName;
@@ -35,7 +35,7 @@ function CourseVideo() {
       return;
     }
 
-    // డేటాబేస్ నుండి నీ 100 మోడ్యూల్స్ డేటాని లాగుతుంది
+    // from databasee 1-- moduless data is taken
     fetch("http://localhost:5001/api/books")
       .then((res) => res.json())
       .then((list) => {
@@ -72,7 +72,7 @@ function CourseVideo() {
   if (!course) {
     return (
       <div className="min-h-screen bg-[#15191e] text-white flex flex-col items-center justify-center gap-4">
-        <p className="text-gray-400">❌ కోర్స్ వివరాలు దొరకలేదు అన్నా!</p>
+        <p className="text-gray-400">The course information not known yet!</p>
         <button onClick={() => navigate(-1)} className="bg-pink-500 px-4 py-2 rounded-xl text-xs font-bold">Go Back</button>
       </div>
     );
@@ -89,7 +89,7 @@ function CourseVideo() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         
-        {/* 📄 ఎడమ సైడ్: పిడిఎఫ్ వ్యూయర్ సెక్షన్ */}
+        {/*  pdf view section */}
         <div className="lg:col-span-2 space-y-4">
           <div className="bg-[#1d232a] rounded-2xl overflow-hidden shadow-2xl border border-gray-800 h-[650px] flex items-center justify-center p-1">
             {activePdf ? (
@@ -102,7 +102,7 @@ function CourseVideo() {
               <div className="text-center p-6">
                 <div className="text-5xl mb-4">📚</div>
                 <h2 className="text-2xl font-bold text-pink-500">Material Coming Soon!</h2>
-                <p className="text-gray-400 text-sm">ఈ కోర్సుకి ఇంకా ఫైల్స్ లింక్ చేయలేదు అన్నా.</p>
+                <p className="text-gray-400 text-sm">For this coursee the files are not link yet.</p>
               </div>
             )}
           </div>
@@ -111,11 +111,11 @@ function CourseVideo() {
             {course.name} Premium Material 📖
           </h1>
           <p className="text-gray-400 text-sm">
-            కుడిపక్కన ఉన్న మోడ్యూల్స్ క్లిక్ చేసి నీకు కావాల్సిన నోట్స్ వ్యూ చేయ్ లేదా డౌన్‌లోడ్ చేసుకో అన్నా!
+            you can view your notes or download !
           </p>
         </div>
 
-        {/* 📝 కుడి సైడ్: మోడ్యూల్స్ & ఫైల్స్ లిస్ట్ */}
+        {/* modules and files */}
         <div className="space-y-4 max-h-[750px] overflow-y-auto pr-2 custom-scrollbar">
           <h2 className="text-xl font-bold text-pink-500 border-b border-gray-700 pb-2">Course Modules</h2>
           

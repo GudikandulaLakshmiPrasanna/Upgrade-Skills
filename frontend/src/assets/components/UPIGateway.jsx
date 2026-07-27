@@ -60,7 +60,7 @@ export default function UPIGateway({ isOpen, onClose, course }) {
         <button onClick={onClose} className="absolute top-3 right-4 text-gray-400 hover:text-white text-xl font-bold">✕</button>
 
         <h3 className="text-xl font-bold text-pink-500 mb-1">UPI Direct Payment</h3>
-        <p className="text-gray-400 text-xs mb-4">కింద ఉన్న UPI ID కి అమౌంట్ సెండ్ చేయ్ అన్నా</p>
+        <p className="text-gray-400 text-xs mb-4">From the below UPI ID the amount should send</p>
 
         {/* course and price display */}
         <div className="bg-gray-800/50 rounded-xl p-3 mb-4 text-left border border-gray-700">
@@ -68,7 +68,7 @@ export default function UPIGateway({ isOpen, onClose, course }) {
           <p className="text-pink-400 text-lg font-bold mt-1">Pay Amount: <span>&#8377;{coursePrice}</span></p>
         </div>
 
-        {/* 💳 UPI ID display and copy section */}
+        {/*  UPI ID display and copy section */}
         <div className="bg-gray-900 border border-gray-700 rounded-xl p-3 my-3 flex items-center justify-between">
           <div className="text-left">
             <p className="text-[10px] text-gray-400 uppercase font-bold tracking-wider">Our UPI ID</p>

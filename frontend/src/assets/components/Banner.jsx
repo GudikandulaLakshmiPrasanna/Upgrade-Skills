@@ -1,14 +1,14 @@
 import React, { useState } from "react";
-// కరెక్ట్ పాత్: ఒక్క అడుగు వెనక్కి వెళ్తే assets లో ఉన్న study.jpg దొరుకుతుంది
+// correct path one step back assets in this  study.jpg  will be found
 import studyImg from "../study6.jpg"; 
 
 const Banner = () => {
-  // 🎯 🌟 ఈమెయిల్ వాల్యూని స్టోర్ చేయడానికి స్టేట్ సెటప్ చేశాను అన్నా
+  //  To store email values the state
   const [email, setEmail] = useState("");
 
-  // 🎯 🌟 సబ్‌స్క్రైబ్ బటన్ నొక్కినప్పుడు రన్ అయ్యే మెయిన్ ఫంక్షన్
+  // the main functuion when subscribe button hit means
   const handleSubscribe = async (e) => {
-    e.preventDefault(); // పేజీ రీఫ్రెష్ అవ్వకుండా ఆపుతుంది
+    e.preventDefault(); //  do not page refresh
 
     if (!email) {
       alert("Please enter an email address first అన్నా!");
@@ -16,7 +16,7 @@ const Banner = () => {
     }
 
     try {
-      // 🚀 నీ బ్యాకెండ్ సబ్‌స్క్రైబ్ API కి డేటా పంపుతున్నాం అన్నా
+      // data is senede to backend subcribe
       const response = await fetch("http://localhost:5001/api/subscribe", {
         method: "POST",
         headers: {
@@ -28,11 +28,11 @@ const Banner = () => {
       const data = await response.json();
 
       if (response.ok && data.status === "success") {
-        // 🎉 ఈమెయిల్ కరెక్ట్ గా ఉండి, మెయిల్ వెళ్తే వచ్చే అలర్ట్
+        // email correct 
         alert("🎉 Subscription Successful! Check your email inbox అన్నా!");
-        setEmail(""); // ఇన్పుట్ బాక్స్ క్లియర్ చేస్తున్నాం
+        setEmail(""); // input box clear
       } else {
-        // ❌ ఒకవేళ ఈమెయిల్ లేకపోయినా లేదా బ్యాకెండ్ ఫెయిల్ అయినా వచ్చే 'Not Existed' అలర్ట్
+        // email wrong'Not Existed' 
         alert("❌ Error: Email does not exist or invalid! (Not Existed)");
       }
     } catch (error) {
@@ -74,7 +74,7 @@ const Banner = () => {
                   <path d="m22 7-8.97 5.7 a1.94 1.94 0 0 1-2.06 0L2 7"></path>
                 </g>
               </svg>
-              {/* 🎯 🌟 ఇక్కడ వాల్యూ ని సింక్ చేశాను అన్నా */}
+              {/*  here the value is sinked*/}
               <input 
                 type="email" 
                 placeholder="Email" 
@@ -88,7 +88,7 @@ const Banner = () => {
 
           {/* Subscribe Button */}
           <div className="pt-2">
-            {/* 🎯 🌟 ఇక్కడ onClick ఫంక్షన్‌ని లింక్ చేశాను అన్నా */}
+            {/*  here onClick function is linked */}
             <button 
               onClick={handleSubscribe}
               className="btn bg-pink-500 hover:bg-pink-600 text-black font-semibold border-none px-6 cursor-pointer"

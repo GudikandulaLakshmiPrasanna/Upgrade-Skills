@@ -3,11 +3,11 @@ import { Link } from "react-router-dom";
 
 const About = () => {
   return (
-    // 🎯 Dark & Light థీమ్ కి సపోర్ట్ చేసేలా bg-base-200, text-base-content వాడాను అన్నా
+    // 🎯 Dark & Light thee  support bg-base-200, text-base-content 
     <div className="min-h-screen bg-base-200 text-base-content py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-300">
       <div className="max-w-4xl mx-auto space-y-12">
         
-        {/* 🏷️ మెయిన్ హెడ్డింగ్ సెక్షన్ */}
+        {/* main heading section*/}
         <div className="text-center space-y-4">
           <h1 className="text-4xl font-extrabold sm:text-5xl">
             About <span className="text-pink-500">UpgradeSkills</span> 🔥
@@ -17,9 +17,9 @@ const About = () => {
           </p>
         </div>
 
-        {/* 🚀 మన వెబ్‌సైట్ ప్రత్యేకతలు (Cards Section) */}
+        {/* The website  courses (Cards Section) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* కార్డు 1 */}
+          {/* card 1 */}
           <div className="bg-base-100 p-6 rounded-2xl shadow-md border border-base-300">
             <div className="text-3xl mb-3">🎓</div>
             <h3 className="text-xl font-bold mb-2">Expert-Led Courses</h3>
@@ -28,7 +28,7 @@ const About = () => {
             </p>
           </div>
 
-          {/* కార్డు 2 */}
+          {/* card 2 */}
           <div className="bg-base-100 p-6 rounded-2xl shadow-md border border-base-300">
             <div className="text-3xl mb-3">🧠</div>
             <h3 className="text-xl font-bold mb-2">Aptitude & Reasoning</h3>
@@ -38,7 +38,7 @@ const About = () => {
           </div>
         </div>
 
-        {/* 🎯 మన విజన్ సెక్షన్ */}
+        {/* our vision section */}
         <div className="bg-base-100 p-8 rounded-2xl shadow-xl border border-base-300 text-center space-y-4">
           <h2 className="text-2xl font-bold">Why Choose Us? 🤔</h2>
           <p className="text-base opacity-80 max-w-3xl mx-auto leading-relaxed">
@@ -47,7 +47,7 @@ const About = () => {
           </p>
         </div>
 
-        {/* 🔘 యాక్షన్ బటన్ (హోమ్ లేదా కోర్సులకి వెళ్ళడానికి) */}
+        {/* Action button to get intio home or course */}
         <div className="text-center">
           <Link
             to="/"
