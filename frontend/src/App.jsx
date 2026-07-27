@@ -10,10 +10,10 @@ import Contact from "./assets/components/Contact";
 import About from "./assets/components/About"; 
 import VideoPage from "./assets/components/VideoPage"; 
 
-// 🎯 పిడిఎఫ్ వ్యూయర్ & మోడ్యూల్స్ కాంపోనెంట్
+// 🎯 pdfs viewrs and modules components
 import CourseVideo from "./assets/components/CourseVideo";
 
-// 🏠 1. హోమ్ పేజీ లేఅవుట్
+// 🏠 1. home page layout
 const MainLayout = () => {
   return (
     <>
@@ -25,7 +25,7 @@ const MainLayout = () => {
   );
 };
 
-// 📚 2. కోర్స్ పేజీ లేఅవుట్
+// course apge layout
 const CoursePageLayout = () => {
   return (
     <>
@@ -36,7 +36,7 @@ const CoursePageLayout = () => {
   );
 };
 
-// ✉️ 3. కాంటాక్ట్ పేజీ లేఅవుట్
+// ✉️ 3. contact page layout
 const ContactPageLayout = () => {
   return (
     <>
@@ -49,7 +49,7 @@ const ContactPageLayout = () => {
   );
 };
 
-// 📝 4. అబౌట్ పేజీ లేఅవుట్
+// 📝 4. About page layout
 const AboutPageLayout = () => {
   return (
     <>
@@ -62,7 +62,7 @@ const AboutPageLayout = () => {
   );
 };
 
-// 📺 5. పిడిఎఫ్ & మోడ్యూల్స్ పేజీ లేఅవుట్ (Navbar, Footer లతో సహా!)
+// pdfs and modules page layout (Navbar, Footer with this)
 const CourseVideoLayout = () => {
   return (
     <>
@@ -75,28 +75,28 @@ const CourseVideoLayout = () => {
   );
 };
 
-// 🚀 మెయిన్ యాప్ కాంపోనెంట్
+// main app componenet
 export default function App() {
   return (
     <Router>
       <div className="block w-full min-h-screen bg-base-100 text-base-content">
         <Routes>
-          {/* హోమ్ రూట్ */}
+          {/* home route */}
           <Route path="/" element={<MainLayout />} />
           
-          {/* కోర్స్ రూట్ */}
+          {/* course route */}
           <Route path="/course" element={<CoursePageLayout />} />
           
-          {/* సైన్అప్ రూట్ */}
+          {/* signup route */}
           <Route path="/signup" element={<Signup />} />
 
-          {/* కాంటాక్ట్ రూట్ */}
+          {/* contact route */}
           <Route path="/contact" element={<ContactPageLayout />} />
 
-          {/* అబౌట్ రూట్ */}
+          {/* About route*/}
           <Route path="/about" element={<AboutPageLayout />} />
 
-          {/* 🎯 మన పిడిఎఫ్ & మోడ్యూల్స్ ఓపెన్ అయ్యే మెయిన్ రూట్స్ అన్నా! */}
+          {/* 🎯 The pdfs and moduloes open place */}
           <Route path="/course-video/:id" element={<CourseVideoLayout />} />
           <Route path="/course/:courseName" element={<CourseVideoLayout />} />
         </Routes>
