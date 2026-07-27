@@ -53,7 +53,7 @@ export const handleSubscription = async (req, res) => {
       `,
     };
 
-    // 🚀 నోడ్‌మెయిలర్ ద్వారా నేరుగా మెయిల్ పంపేస్తున్నాం!
+    // with the node mailerr the mail send to direct
     await transporter.sendMail(mailOptions);
     console.log("✅ SUCCESS: The email went to the Your Email Account!");
     

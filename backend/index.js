@@ -13,7 +13,7 @@ dotenv.config();
 const app = express();
 const port = process.env.PORT || 5001;
 
-// 🔒 CORS కాన్ఫిగరేషన్
+// Cors configuartion
 app.use(cors({
   origin: "http://localhost:5173",
   credentials: true,
@@ -23,7 +23,7 @@ app.use(express.json());
 
 const DB_URL = "mongodb://127.0.0.1:27017/ecommerce";
 
-// 🔥 క్లీన్ బ్యాకెండ్ పేమెంట్ రూట్ (ఎలాంటి క్రాష్‌లు ఉండవు అన్నా)
+// 🔥 clean backend payment rounte without crash
 app.post("/api/payment/order", (req, res) => {
   const { amount } = req.body; 
   console.log("📥 The amount got:", amount);

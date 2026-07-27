@@ -10,4 +10,4 @@ const bookSchema = mongoose.Schema({
 
 const Book = mongoose.model("Book", bookSchema);
 
-export default Book; // 👈 కేవలం ఇంతే ఉండాలి అన్నయ్యా ఇక్కడ!
+export default Book; // Only this much should used!

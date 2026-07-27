@@ -1,6 +1,6 @@
 import Book from "../model/book.model.js";
 
-// 🎯 1. కోర్సులు/బుక్స్ ని గెట్ (GET) చేసే ఫంక్షన్
+//  courses and books (GET) used function
 export const getBook = async (req, res) => {
   try {
     const books = await Book.find(); 
@@ -11,8 +11,8 @@ export const getBook = async (req, res) => {
   }
 };
 
-// 🎯 2. కొత్త బుక్స్ ని క్రియేట్ (POST) చేసే ఫంక్షన్ 
-// (నీ రౌట్స్ లో 'createBook' అడిగింది ఇందుకే అన్నా, ఇది లేకపోవడం వల్లే క్రాష్ అయింది!)
+// new books create (POST)  used function 
+// (In routes 'createBook'   without this , it will be crashed!)
 export const createBook = async (req, res) => {
   try {
     const { name, title, price, category, image } = req.body;

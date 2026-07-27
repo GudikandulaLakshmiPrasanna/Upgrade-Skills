@@ -26,7 +26,7 @@ export const handleContactForm = async (req, res) => {
     //  checking the mail format design
     const mailOptions = {
       from: `"UpgradeSkills Contact Form" <${process.env.EMAIL_USER}>`,
-      to: process.env.EMAIL_USER, // 👈 యూజర్ పంపే మెసేజ్ నీకు చేరాలి కాబట్టి ఇక్కడ నీ మెయిల్ ఐడే ఉండాలి అన్నా
+      to: process.env.EMAIL_USER, // the messagee to come fron the user
       subject: `📩 New Contact Query from ${name}`,
       html: `
         <div style="font-family: 'Segoe UI', sans-serif; padding: 25px; color: #333; max-width: 600px; margin: auto; border: 1px solid #ddd; border-radius: 10px;">
