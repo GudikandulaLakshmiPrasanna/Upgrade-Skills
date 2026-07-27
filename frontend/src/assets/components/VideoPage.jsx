@@ -4,7 +4,7 @@ import { useParams, Link } from "react-router-dom";
 const VideoPage = () => {
   const { courseName } = useParams(); 
 
-  // 📝 మన కోర్సుల వీడియోల డేటాబేస్ (యూట్యూబ్ ఎంబెడ్ లింక్స్ అన్నా ఇవి)
+  // Our course videous database(youtube links)
   const videoData = {
     javascript: [
       { id: 1, title: "JavaScript Introduction & Setup", videoUrl: "https://www.youtube.com/embed/W6NZfCO5SIk" },
@@ -20,14 +20,14 @@ const VideoPage = () => {
     ]
   };
 
-  // బ్రౌజర్ లింక్ లో ఉన్న పేరుని బట్టి ఆ కోర్స్ వీడియోలను తీసుకుంటుంది
+  // with the browzer link the course will be taken
   const currentCourse = courseName ? courseName.toLowerCase().trim() : "";
   const currentVideos = videoData[currentCourse] || [];
   
-  // మొదటి వీడియోని డిఫాల్ట్‌గా ప్లే చేయడానికి స్టేట్
+  // the first video will be played default
   const [activeVideo, setActiveVideo] = useState(currentVideos[0] || null);
 
-  // ఒకవేళ మనం అనుకున్న కోర్స్ కాకుండా వేరే లింక్ వస్తే ఇది కనిపిస్తుంది
+  // if another link came means this will be shouwn
   if (currentVideos.length === 0) {
     return (
       <div className="text-center py-24 text-xl font-bold bg-base-200 text-base-content min-h-screen">
@@ -39,7 +39,7 @@ const VideoPage = () => {
     );
   }
 
-  // ఒకవేళ యాక్టివ్ వీడియో స్టేట్ నల్ ఉంటే, మొదటి వీడియోని సెట్ చేస్తుంది
+  // if active video state null means
   if (!activeVideo && currentVideos.length > 0) {
     setActiveVideo(currentVideos[0]);
   }
@@ -48,14 +48,14 @@ const VideoPage = () => {
     <div className="min-h-screen bg-base-200 text-base-content p-4 md:p-8 transition-colors duration-300">
       <div className="max-w-6xl mx-auto">
         
-        {/* 🗺️ బ్రెడ్‌క్రంబ్ నావిగేషన్ */}
+        {/* bred count navigation */}
         <div className="mb-6 text-sm font-medium opacity-80">
           <Link to="/" className="text-pink-500 hover:underline">Home</Link> / <span className="capitalize">{courseName}</span>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           
-          {/* 📺 ఎడమపక్క: మెయిన్ వీడియో ప్లేయర్ */}
+          {/* left side main video player*/}
           <div className="lg:col-span-2 space-y-4">
             <div className="relative pt-[56.25%] w-full rounded-2xl overflow-hidden shadow-2xl bg-black border border-base-300">
               {activeVideo && (
@@ -72,7 +72,7 @@ const VideoPage = () => {
             <h1 className="text-2xl font-extrabold px-1">{activeVideo?.title}</h1>
           </div>
 
-          {/* 📜 కుడిపక్క: వీడియోల ప్లేలిస్ట్ */}
+          {/* right side video play list*/}
           <div className="bg-base-100 rounded-2xl p-4 shadow-xl border border-base-300 max-h-[500px] overflow-y-auto">
             <h2 className="text-lg font-bold mb-4 border-b border-base-300 pb-2 capitalize">{courseName} Playlist 📚</h2>
             <div className="space-y-2">
