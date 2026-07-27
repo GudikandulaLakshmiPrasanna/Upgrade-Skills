@@ -1,11 +1,14 @@
 import nodemailer from "nodemailer";
+import dotenv from "dotenv";
 
-// 🎯 ఈమెయిల్ పంపడానికి Nodemailer ట్రాన్స్‌పోర్టర్ సెటప్
+dotenv.config();
+
+//  to send email the node mailer transpoter is used
 const transporter = nodemailer.createTransport({
   service: "gmail",
   auth: {
-    user: "classnotwo1223@gmail.com", // 👈 నీ ఒరిజినల్ జిమెయిల్ ఐడి
-    pass: "rqzxknvsbktoinkc", // 👈 ⚠️ స్పేస్‌లు లేకుండా రాయి అన్నా
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS,
   },
 });
 
@@ -13,16 +16,16 @@ export const handleSubscription = async (req, res) => {
   try {
     const { email } = req.body;
 
-    // ఒకవేళ ఫ్రంటెండ్ నుండి ఈమెయిల్ రాకపోతే
+    //  id from frontend email not came means
     if (!email) {
       return res.status(400).json({ status: "error", message: "Please provide a valid email address!" });
     }
 
     console.log("🚀 Subsrciption  email is sending to you Email Account:", email);
 
-    // 🎯 ఈమెయిల్ కంటెంట్ ఆప్షన్స్
+    // email content options
     const mailOptions = {
-      from: '"UpgradeSkills 🔥" <gudikandulalakshmiprasanna@gmail.com>',
+      from: `"UpgradeSkills 🔥" <${process.env.EMAIL_USER}>`,
       to: email.trim(), 
       subject: "Welcome to UpgradeSkills! 🎉 Subscription Successful",
       html: `

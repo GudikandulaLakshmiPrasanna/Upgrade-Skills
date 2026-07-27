@@ -1,11 +1,14 @@
 import nodemailer from "nodemailer";
+import dotenv from "dotenv";
 
-// 🎯 మన నోడ్‌మెయిలర్ ట్రాన్స్‌పోర్టర్ (ఆల్రెడీ నీ యాప్ పాస్‌వర్డ్ సెట్ అయి ఉంది కాబట్టి ఇదే వాడుకోవచ్చు)
+dotenv.config();
+
+// this can be used becausee alreadyy the nodemailer transmaler is there
 const transporter = nodemailer.createTransport({
   service: "gmail",
   auth: {
-    user: "classnotwo1223@gmail.com", 
-    pass: "rqzxknvsbktoinkc", // 👈 నీ 16 అักษరాల యాప్ పాస్‌వర్డ్
+    user: process.env.EMAIL_USER, 
+    pass: process.env.EMAIL_PASS, 
   },
 });
 
@@ -13,17 +16,17 @@ export const handleContactForm = async (req, res) => {
   try {
     const { name, email, message } = req.body;
 
-    // ఇన్పుట్స్ అన్నీ వచ్చాయో లేదో చెక్ చేస్తున్నాం
+    //  checking the imputs are came or not
     if (!name || !email || !message) {
       return res.status(400).json({ status: "error", message: "Please fill all fields (Name, Email, Message)!" });
     }
 
     console.log(`📩 new content messagee was came: ${name} (${email})`);
 
-    // 🎯 నీకు వచ్చే మెయిల్ ఫార్మాట్ డిజైన్
+    //  checking the mail format design
     const mailOptions = {
-      from: `"UpgradeSkills Contact Form" <classnotwo1223@gmail.com>`,
-      to: "classnotwo1223@gmail.com", // 👈 యూజర్ పంపే మెసేజ్ నీకు చేరాలి కాబట్టి ఇక్కడ నీ మెయిల్ ఐడే ఉండాలి అన్నా
+      from: `"UpgradeSkills Contact Form" <${process.env.EMAIL_USER}>`,
+      to: process.env.EMAIL_USER, // 👈 యూజర్ పంపే మెసేజ్ నీకు చేరాలి కాబట్టి ఇక్కడ నీ మెయిల్ ఐడే ఉండాలి అన్నా
       subject: `📩 New Contact Query from ${name}`,
       html: `
         <div style="font-family: 'Segoe UI', sans-serif; padding: 25px; color: #333; max-width: 600px; margin: auto; border: 1px solid #ddd; border-radius: 10px;">
@@ -39,7 +42,7 @@ export const handleContactForm = async (req, res) => {
       `,
     };
 
-    // మెయిల్ పంపుతున్నాం
+    // sending mail
     await transporter.sendMail(mailOptions);
     console.log("✅ SUCCESS: contact message was sent to email!");
 
