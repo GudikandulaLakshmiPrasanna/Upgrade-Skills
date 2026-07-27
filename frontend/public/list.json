@@ -1,0 +1,65 @@
+[
+  {
+    "name": "Aptitude",
+    "title": "Aptitude is the ability to learn, understand, and solve problems quickly.",
+    "price": 0,
+    "category": "free",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTluveFpfCuRzo63tpi_389XJ0oqrlUifNX5g&s"
+  },
+  {
+    "name": "SQL",
+    "title": "SQL helps you manage, query, and manipulate relational databases effectively.",
+    "price": 0,
+    "category": "free",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXNEMP8iA0XuzE6749xM_ptjqNkUWOYjX2Qg&s"
+  },
+  {
+    "name": "DSA",
+    "title": "Master Data Structures and Algorithms to write efficient and optimized code.",
+    "price": 0,
+    "category": "free",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEL3jPUCHh2S5AyzYGlt7W--oH8UmE9hVY0w&s"
+  },
+  {
+    "name": "Python",
+    "title": "Python is a powerful, high-level language perfect for programming beginners.",
+    "price": 0,
+    "category": "free",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFpE_CJvPxG2BqjyCT73AxhEq5wEUOGVViIg&s"
+  },
+  {
+    "name": "MongoDB",
+    "title": "MongoDB is a NoSQL database that stores data in flexible, JSON-like documents for efficient data management.",
+    "price": 10,
+    "category": "buy",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXfknu2BhO1tQf7lMWiHmpx4vGu9X4fRYjSg&s"
+  },
+  {
+    "name": "ExpressJs",
+    "title": "Express.js is a fast and lightweight web application framework for Node.js that simplifies building web servers and APIs.",
+    "price": 10,
+    "category": "buy",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqWNrIJM0WxBc5fS6ELRP5vmpcL8p-bW-OYg&s"
+  },
+  {
+    "name": "ReactJs",
+    "title": "React.js is a JavaScript library used to build fast and reusable user interfaces.",
+    "price": 10,
+    "category": "buy",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTluveFpfCuRzo63tpi_389XJ0oqrlUifNX5g&s"
+  },
+  {
+    "name": "Nodejs",
+    "title": "Node.js is a JavaScript runtime that allows developers to run JavaScript code on the server side.",
+    "price": 10,
+    "category": "buy",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1-ypy_UY-d00JJJH-de0LF-4hZywM0Yv-eA&s"
+  },
+  {
+    "name": "JavaScript",
+    "title": "JavaScript is a programming language used to create interactive and dynamic web pages.",
+    "price": 0,
+    "category": "free",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFpE_CJvPxG2BqjyCT73AxhEq5wEUOGVViIg&s"
+  }
+]
