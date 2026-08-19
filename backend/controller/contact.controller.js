@@ -1,9 +1,6 @@
 import nodemailer from "nodemailer";
-import dotenv from "dotenv";
 
-dotenv.config();
-
-// this can be used becausee alreadyy the nodemailer transmaler is there
+// Transporter configuration
 const transporter = nodemailer.createTransport({
   service: "gmail",
   auth: {
@@ -12,21 +9,31 @@ const transporter = nodemailer.createTransport({
   },
 });
 
+// ✅ Transporter ని క్రియేట్ చేసిన తర్వాత క్రింద verify చెక్ పెట్టాలి
+transporter.verify((error, success) => {
+  if (error) {
+    console.log("❌ Gmail Connection Failed:", error.message);
+  } else {
+    console.log("✅ Nodemailer Ready to send emails!");
+  }
+});
+
 export const handleContactForm = async (req, res) => {
   try {
     const { name, email, message } = req.body;
 
-    //  checking the imputs are came or not
+    // Checking inputs
     if (!name || !email || !message) {
       return res.status(400).json({ status: "error", message: "Please fill all fields (Name, Email, Message)!" });
     }
 
-    console.log(`📩 new content messagee was came: ${name} (${email})`);
+    console.log(`📩 New contact message from: ${name} (${email})`);
 
-    //  checking the mail format design
+    // Mail options with replyTo added
     const mailOptions = {
       from: `"UpgradeSkills Contact Form" <${process.env.EMAIL_USER}>`,
-      to: process.env.EMAIL_USER, // the messagee to come fron the user
+      to: process.env.EMAIL_USER,
+      replyTo: email,
       subject: `📩 New Contact Query from ${name}`,
       html: `
         <div style="font-family: 'Segoe UI', sans-serif; padding: 25px; color: #333; max-width: 600px; margin: auto; border: 1px solid #ddd; border-radius: 10px;">
@@ -42,9 +49,9 @@ export const handleContactForm = async (req, res) => {
       `,
     };
 
-    // sending mail
+    // Sending mail
     await transporter.sendMail(mailOptions);
-    console.log("✅ SUCCESS: contact message was sent to email!");
+    console.log("✅ SUCCESS: Contact message sent to email!");
 
     return res.status(200).json({ status: "success", message: "Message Sent Successfully! We will contact you soon." });
 

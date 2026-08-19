@@ -61,5 +61,13 @@
     "price": 0,
     "category": "free",
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFpE_CJvPxG2BqjyCT73AxhEq5wEUOGVViIg&s"
+  },
+  {
+    "name": "Image Classification ",
+    "title": "Image classification is a computer vision task that assigns a single label or category to an entire image based on its visual content.",
+    "price": 10,
+    "category": "buy",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1zjYLcD-sJrp1FFBE5eN6DZResjtnZmPIDs5TRb4DvA&s=10"
   }
+
 ]

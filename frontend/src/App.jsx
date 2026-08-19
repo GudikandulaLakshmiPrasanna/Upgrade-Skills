@@ -10,10 +10,11 @@ import Contact from "./assets/components/Contact";
 import About from "./assets/components/About"; 
 import VideoPage from "./assets/components/VideoPage"; 
 
-// 🎯 pdfs viewrs and modules components
+// 🎯 PDFs & Dashboard components
 import CourseVideo from "./assets/components/CourseVideo";
+import CourseDashboard from "./assets/components/CourseDashboard"; // 👈 New Component Imported
 
-// 🏠 1. home page layout
+// 🏠 1. Home page layout
 const MainLayout = () => {
   return (
     <>
@@ -25,7 +26,7 @@ const MainLayout = () => {
   );
 };
 
-// course apge layout
+// 📚 2. Course page layout
 const CoursePageLayout = () => {
   return (
     <>
@@ -36,7 +37,7 @@ const CoursePageLayout = () => {
   );
 };
 
-// ✉️ 3. contact page layout
+// ✉️ 3. Contact page layout
 const ContactPageLayout = () => {
   return (
     <>
@@ -62,7 +63,7 @@ const AboutPageLayout = () => {
   );
 };
 
-// pdfs and modules page layout (Navbar, Footer with this)
+// 🎥 5. Video layout
 const CourseVideoLayout = () => {
   return (
     <>
@@ -75,30 +76,46 @@ const CourseVideoLayout = () => {
   );
 };
 
-// main app componenet
+// 📄 6. PDF Material & Dashboard layout
+const CourseDashboardLayout = () => {
+  return (
+    <>
+      <Navbar />
+      <div className="pt-16">
+        <CourseDashboard />
+      </div>
+      <Footer />
+    </>
+  );
+};
+
+// Main app component
 export default function App() {
   return (
     <Router>
       <div className="block w-full min-h-screen bg-base-100 text-base-content">
         <Routes>
-          {/* home route */}
+          {/* Home route */}
           <Route path="/" element={<MainLayout />} />
           
-          {/* course route */}
+          {/* Course route */}
           <Route path="/course" element={<CoursePageLayout />} />
           
-          {/* signup route */}
+          {/* Signup route */}
           <Route path="/signup" element={<Signup />} />
 
-          {/* contact route */}
+          {/* Contact route */}
           <Route path="/contact" element={<ContactPageLayout />} />
 
-          {/* About route*/}
+          {/* About route */}
           <Route path="/about" element={<AboutPageLayout />} />
 
-          {/* 🎯 The pdfs and moduloes open place */}
+          {/* Video route */}
           <Route path="/course-video/:id" element={<CourseVideoLayout />} />
           <Route path="/course/:courseName" element={<CourseVideoLayout />} />
+
+          {/* 🎯 📄 PDF Viewers and Modules Dashboard Route */}
+          <Route path="/course-dashboard/:id" element={<CourseDashboardLayout />} />
         </Routes>
       </div>
     </Router>

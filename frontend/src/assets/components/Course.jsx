@@ -3,7 +3,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import SlickSlider from "react-slick";
 import { useNavigate } from "react-router-dom";
-import UPIGateway from "./UPIGateway"; // new filee is imported
+import UPIGateway from "./UPIGateway";
 
 const Slider = SlickSlider.default || SlickSlider;
 
@@ -17,41 +17,47 @@ export default function Course({ isSlider = true }) {
     fetch("http://localhost:5001/api/books")
       .then((res) => res.json())
       .then((list) => {
-        if (isSlider) {
-          setFilterData(list.filter((data) => Number(data.price) === 0));
-        } else {
-          setFilterData(list.filter((data) => Number(data.price) > 0));
+        if (Array.isArray(list)) {
+          if (isSlider) {
+            // Filter free courses (Price equals 0)
+            setFilterData(list.filter((data) => Number(data.price) === 0));
+          } else {
+            // Filter paid courses (Price greater than 0)
+            setFilterData(list.filter((data) => Number(data.price) > 0));
+          }
         }
       })
       .catch((err) => console.error("Error fetching courses:", err));
   }, [isSlider]);
 
-  // "Buy Now" fresh function
+  // Handle click event when user clicks "Buy Now" or "View Material"
   const handleBuyNowClick = (course) => {
     const isPaid = Number(course.price) > 0;
-    const courseSlug = course.name ? course.name.toLowerCase().trim() : "javascript";
 
     if (isPaid) {
       setSelectedCourse(course);
-      setIsGatewayOpen(true); // without error new gateway is opend
+      setIsGatewayOpen(true); // Open the UPI Payment Gateway Modal
     } else {
-      navigate(`/course/${courseSlug}`);
+      // Redirect directly to Course Dashboard for free courses
+      navigate(`/course-dashboard/${course._id || course.id}`);
     }
   };
 
-  const handlePaymentSuccess = (courseName) => {
-    const courseSlug = courseName.toLowerCase().trim();
-    navigate(`/course/${courseSlug}`);
-    navigate(`/course-dashboard/${course._id}`);
+  // Callback function triggered after payment completion
+  const handlePaymentSuccess = () => {
+    setIsGatewayOpen(false);
+    if (selectedCourse) {
+      navigate(`/course-dashboard/${selectedCourse._id || selectedCourse.id}`);
+    }
   };
 
   const settings = {
     dots: true,
-    infinite: true,
+    infinite: filterData.length > 3, // Prevent infinite loop issues when items are fewer than slides
     slidesToShow: 3,
     slidesToScroll: 1,
     autoplay: true,
-    speed: 2000,         
+    speed: 2000,        
     autoplaySpeed: 2000, 
     cssEase: "linear",   
     responsive: [
@@ -60,11 +66,13 @@ export default function Course({ isSlider = true }) {
     ]
   };
 
-  const renderCard = (course) => {
+  const renderCard = (course, index) => {
     const isPaid = Number(course.price) > 0;
+    // Fallback key generation if Mongo _id is absent
+    const uniqueKey = course._id || course.id || `${course.name}-${index}`;
     
     return (
-      <div key={course._id || course.id} className="p-2">
+      <div key={uniqueKey} className="p-2">
         <div 
           onClick={() => handleBuyNowClick(course)}
           className="card cursor-pointer bg-[#1d232a] dark:bg-white text-white dark:text-gray-800 w-full shadow-md rounded-2xl overflow-hidden border border-gray-700 dark:border-gray-200 transition-all duration-300 hover:scale-105"
@@ -90,7 +98,7 @@ export default function Course({ isSlider = true }) {
                 {isPaid ? `₹${course.price}` : "₹ 0"}
               </div>
               <div className={`badge badge-outline text-xs font-semibold px-3 py-1.5 rounded-lg ${isPaid ? 'border-amber-500 text-amber-500 bg-amber-500/10' : 'border-gray-500'}`}>
-                Enroll
+                {isPaid ? "Buy Now" : "View Material"}
               </div>
             </div>
           </div>
@@ -107,22 +115,21 @@ export default function Course({ isSlider = true }) {
       <div className="slider-container w-full mt-4 relative custom-theme-slider">
         {filterData.length > 0 ? (
           isSlider ? (
-            <Slider {...settings}>{filterData.map((course) => renderCard(course))}</Slider>
+            <Slider {...settings}>{filterData.map((course, index) => renderCard(course, index))}</Slider>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filterData.map((course) => renderCard(course))}
+              {filterData.map((course, index) => renderCard(course, index))}
             </div>
           )
         ) : (
           <div className="flex justify-start items-center gap-2 w-full py-4">
             <span className="loading loading-spinner loading-md text-pink-500"></span>
             <span className="text-gray-400">Loading Courses...</span>
-            
           </div>
         )}
       </div>
 
-      {/* new seoparete  UPI  gatewy popup is loaded here */}
+      {/* UPI Gateway Modal Component */}
       <UPIGateway 
         isOpen={isGatewayOpen}
         onClose={() => setIsGatewayOpen(false)}

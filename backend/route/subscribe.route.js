@@ -3,7 +3,7 @@ import { handleSubscription } from "../controller/subscribe.controller.js";
 
 const router = express.Router();
 
-// 🎯 /api/subscribe ఎండ్‌పాయింట్ కి కంట్రోలర్‌ని లింక్ చేస్తున్నాం
+// 🎯 /api/subscribe for end point the control is linkend
 router.post("/", handleSubscription);
 
 export default router;

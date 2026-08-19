@@ -3,10 +3,10 @@ import { createBook, getBook } from "../controller/book.controller.js";
 
 const router = express.Router();
 
-// బుక్ డేటా యాడ్ చేయడానికి (Postman లో POST మెథడ్ వాడాలి)
+// To add the book data ( IN Postman  POST method used)
 router.post("/add", createBook); 
 
-// బుక్స్ డేటా మొత్తం చూడటానికి (Postman లేదా Browser లో GET మెథడ్ వాడాలి)
+// To see the book data (Postman or Browser the GET method should used)
 router.get("/", getBook); 
 
 export default router;

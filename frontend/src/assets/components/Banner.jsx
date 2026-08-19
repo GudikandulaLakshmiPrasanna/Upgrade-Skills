@@ -11,7 +11,7 @@ const Banner = () => {
     e.preventDefault(); //  do not page refresh
 
     if (!email) {
-      alert("Please enter an email address first అన్నా!");
+      alert("Please enter an email address first brother!");
       return;
     }
 
@@ -29,7 +29,7 @@ const Banner = () => {
 
       if (response.ok && data.status === "success") {
         // email correct 
-        alert("🎉 Subscription Successful! Check your email inbox అన్నా!");
+        alert("🎉 Subscription Successful! Check your email inbox brother!");
         setEmail(""); // input box clear
       } else {
         // email wrong'Not Existed' 
